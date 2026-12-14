@@ -1,5 +1,8 @@
 .gitignore~
 .DS_Store
-sets/10316_rivendell/*~
+sets/instructions/10316_rivendell/
+*~
 __pycache__/
 custom/majisto/out/
+sets/omr/
+sets/rebrickable/
