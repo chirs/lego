@@ -1,0 +1,87 @@
+# id | note   (read by catalog.py; one line per part, most-used first)
+3004 | The workhorse. Running-bond walls; in micro builds a 1x2 is a whole head, torso or window frame.
+3005 | Texture and gaps: crenellations, stone patches, window jambs. Micro: an eye socket, a chimney.
+3023 | Shims and ties: locks brick courses together, offsets by a plate, caps window sills.
+3024 | Smallest step. Detail colour dots, battlement caps, half-height adjustments.
+3040b | The classic Castle slope: roofs, tree branches (6054 stacks dozens in black), rock edges. Micro: a beak, an ear tuft, a wing tip.
+3010 | Long wall runs and lintels.
+3710 | Ties wall courses, floors of walkways, door lintels.
+3622 | Odd-length infill for running bond; window surrounds.
+3623 | Like 3710 for 3-wide gaps; ledges.
+3062b | Round 1x1: columns, posts, torches, battlement rhythm. Micro: a round body or head, a tree trunk.
+3665a | Inverted 45 2x1: corbels under ledges and overhangs, tapering tree trunks into branches, cave mouths. Same role as 3665b.
+3021 | Floors and connectors.
+4070 | Headlight brick: the cheapest sideways stud (SNOT) for a single detail; also a recessed window/lamp. Micro: an eye that faces forward.
+3022 | Square floor/cap; ties four columns.
+3660 | Inverted 45 2x2: overhangs, the underside of a jetty or balcony, tree crowns flaring outwards.
+3009 | Long wall runs.
+3666 | Long tie plate, walkway edges.
+6141 | Round 1x1 plate: lamps (trans-red/yellow), eyes, studs of colour, bolts. Micro: the single best eye.
+2339 | Big arch: Castle gates and, stacked in black, hollow tree trunks (6054, 6066). Cheap way to make a large opening.
+3003 | Solid core, pillars.
+3020 | General floor/cap.
+4444 | Castle wall panel with window. One part = a 2x5x6 wall; how classic castles stay under budget.
+3700 | Technic hole brick: axles for drawbridges, rotating parts; also reads as a window/arrow loop.
+3460 | Long tie, edges of floors.
+2357 | Wall corners in running bond.
+3039 | Roof slope, rock face.
+3795 | Floors and long ties.
+4490 | Small arch: window heads, arcades, bridge undersides.
+3069b | Smooth finish: wall tops, walkways, letterbox slits when stacked with gaps.
+3659 | 1x4 arch: doorways, bridge spans, arcades.
+2345 | Corner wall panel 3x3x6: tower corners in one part.
+3831 | Hinge base (pairs with 3830): opening walls and roofs on playsets.
+3830 | Hinge top (pairs with 3831).
+2420 | Corner plate: L-shaped ties at wall corners.
+2417 | Large leaf spray: tree canopy, bushes (6054, 6066).
+4495a | Small waving flag on a clip/bar. Faction colour in one part.
+3034 | Floors.
+3008 | Long wall runs.
+2462 | Facet brick: turret/tower corners with angled faces.
+4477 | Long ties.
+3832 | Floors/bases.
+3002 | Solid infill.
+2431 | Smooth finish 1x4.
+4085b | Clip plate: holds bars, flags, weapons. Variants 4085a/4085c/60897 do the same job.
+3794b | Jumper: offsets by half a stud; centres a single detail (beak, nose, lamp) between two studs.
+60897 | Thick clip plate; see 4085b.
+3957a | 4L antenna/bar: flagpoles, spears, masts.
+3001 | Solid infill, bases.
+4287a | Inverted 33 3x1: long corbels, hull and rock undersides.
+3676 | Inverted double convex corner: rounded overhang corners.
+4865a | 1x2x1 panel: low parapet/rail with thin wall.
+4488 | Wheel holder: carts, wagons.
+4460a | Tall 75 slope: steep roofs, spires, rock spikes. Micro: a body that tapers.
+4445 | Long 45 roof slope.
+3665b | Same role as 3665a.
+4286 | 33 3x1: shallow roofs, wing and tail shapes.
+4085a | See 4085b.
+3633 | Lattice fence: railings, grilles, portcullis texture.
+3068b | Smooth 2x2 finish.
+3673 | Technic pin: hinges, connecting rotating parts.
+3032 | Floors/bases.
+3031 | Floors/bases.
+2458 | Pin brick: sideways connections, rotating attachments.
+4032a | Round 2x2 plate: turret floors and caps, wheels, plates of food. Micro: a round face disc.
+3958 | Floor/base.
+3581 | Shutter holder brick: window jambs that take shutters.
+3455 | 1x6 arch: wider gates and bridges.
+4085c | See 4085b.
+3957b | Flat-top antenna: masts, posts.
+3037 | 45 2x4 roof slope.
+98138 | Round 1x1 tile: smooth dot. Micro: an eye or a button; printed versions exist.
+3941 | Round 2x2 brick: towers, columns, barrels, tree trunks. Micro: an owl's round body.
+3794a | Older jumper; see 3794b.
+2419 | Wedge-ish 3x6 plate without corners: boat bows, rock outcrops.
+4864b | 1x2x2 panel: thin walls, crates, cabinets.
+4854 | Big inverted double slope: hull undersides, cliff overhangs.
+3856 | Window shutter: classic Castle window detail.
+2453a | Tall 1x1x5 pillar: posts, columns, tree trunks in one part.
+2423 | Small leaf spray: bushes, vines.
+11477 | Curved 2x1 slope: smooth rounded tops. Micro: rounded head or wing.
+u9026 | Round 1x1; see 3062b.
+59900 | 1x1 cone: torches, flames (trans-orange), spire tips. Micro: a beak or ear.
+3035 | Floors.
+2450 | Floor with a clipped corner, rock bases.
+2412b | Grille tile: vents, portcullis texture, plank decks.
+4590 | Offset plate: half-stud offsets.
