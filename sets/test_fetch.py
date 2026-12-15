@@ -15,6 +15,14 @@ def test_omr_files_decodes_model_and_drops_ldconfig():
     assert fetch.omr_files(payload) == {"6054-1.mpd": mpd}
 
 
+def test_strip_bundled_keeps_model_and_unofficial_blocks():
+    model = b"0 FILE 6054 - Main.ldr\r\n0 !LDRAW_ORG Model\r\n1 0 0 0 0 1 0 0 0 1 0 0 0 1 3004.dat\r\n"
+    custom = b"0 FILE 6054 - 14395.dat\r\n0 !LDRAW_ORG Unofficial_Part\r\n3 16 0 0 0 1 0 0 0 1 0\r\n"
+    part = b"0 FILE 3004.dat\r\n0 !LDRAW_ORG Part UPDATE 2004-01\r\n1 16 0 0 0 1 0 0 0 1 0 0 0 1 stud.dat\r\n"
+    prim = b"0 FILE stud.dat\r\n0 !LDRAW_ORG Primitive UPDATE 2012-01\r\n4 16 0 0 0 1 0 0 1 1 0 0 1 0\r\n"
+    assert fetch.strip_bundled(model + part + custom + prim) == model + custom
+
+
 def test_load_table_types_numeric_columns(tmp_path):
     gz = tmp_path / "inventory_parts.csv.gz"
     with gzip.open(gz, "wt", newline="") as f:

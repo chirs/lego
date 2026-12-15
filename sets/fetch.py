@@ -6,12 +6,14 @@
 Rebrickable refreshes its dumps monthly; rerun to rebuild. The OMR has no bulk download, so models
 come one at a time from the endpoint its 3D viewer uses (library.ldraw.org/webgl/omr/<model id>),
 at one request a second. sets/omr/index.tsv maps model ids to files; ids already there are skipped.
+Ids the server errors on (after retries) go to sets/omr/failed.tsv and are tried again next run.
 """
 
 import base64
 import csv
 import gzip
 import json
+import re
 import sqlite3
 import sys
 import time
@@ -84,13 +86,37 @@ def rebrickable():
 
 # ---------------------------------------------------------------- omr
 
+OFFICIAL = re.compile(rb"^0 !LDRAW_ORG (Part|Subpart|Primitive|8_Primitive|48_Primitive|Shortcut)\b",
+                      re.MULTILINE)
+LDRAW = Path("/Applications/Studio 2.0/ldraw")
+LIBRARY = [LDRAW / "parts", LDRAW / "p", LDRAW / "UnOfficial/parts", LDRAW / "UnOfficial/p"]
+
+
+def in_library(name):
+    n = name.strip().lower().replace("\\", "/")
+    return any((d / n).exists() for d in LIBRARY)
+
+
+def strip_bundled(mpd):
+    """The viewer appends the library parts, subparts and primitives the model uses; drop those blocks
+    (official ones by header, unofficial ones if Studio's library has them). What stays is the file
+    as authored, plus any geometry that exists nowhere else."""
+    blocks = re.split(rb"(?m)^(?=0 FILE )", mpd)
+
+    def bundled(b):
+        name = b.split(b"\n", 1)[0][7:].decode("utf-8", "ignore")
+        return OFFICIAL.search(b) or in_library(name)
+
+    return b"".join(b for i, b in enumerate(blocks) if i <= 1 or not bundled(b))
+
+
 def omr_files(payload):
     """The viewer's JSON maps file names to data URIs; keep the model, drop the bundled ldconfig."""
     out = {}
     for name, uri in json.loads(payload).items():
         if name.lower() == "ldconfig.ldr":
             continue
-        out[Path(name).name] = base64.b64decode(uri.split(",", 1)[1])
+        out[Path(name).name] = strip_bundled(base64.b64decode(uri.split(",", 1)[1]))
     return out
 
 
@@ -107,7 +133,14 @@ def omr():
             if model_id in done:
                 misses = 0
                 continue
-            payload = get(OMR_URL.format(model_id))
+            try:
+                payload = get(OMR_URL.format(model_id))
+            except urllib.error.HTTPError as e:
+                print(f"model {model_id}: HTTP {e.code}, skipped", flush=True)
+                with (OMR_DIR / "failed.tsv").open("a") as failed:
+                    failed.write(f"{model_id}\t{e.code}\n")
+                misses = 0
+                continue
             time.sleep(1)
             if payload is None:
                 misses += 1
